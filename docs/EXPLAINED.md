@@ -1,4 +1,4 @@
-# What This Actually Does (Plain-English Version)
+# What This Actually Does
 
 For the stage-by-stage technical breakdown and paper fidelity comparison, see
 [`ARCHITECTURE.md`](ARCHITECTURE.md). This doc skips the algorithms and just
