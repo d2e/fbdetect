@@ -15,3 +15,9 @@ env/
 
 # Output artifacts
 output/
+
+# Agent instruction files (ignored in git repo)
+CLAUDE.md
+claude.md
+AGENTS.md
+GEMINI.md
