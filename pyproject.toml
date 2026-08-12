@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fbdetect"
+version = "0.1.0"
+description = "Containerized reconstruction of Meta's FBDetect regression-detection pipeline (SOSP '24)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==1.26.4",
+  "pandas==2.2.2",
+  "scipy==1.13.1",
+  "scikit-learn==1.5.0",
+  "statsmodels==0.14.2",
+  "pymannkendall==1.4.3",
+  "minisom==2.3.3",
+  "matplotlib==3.9.0",
+  "pyts==0.13.0",
+  "tsfresh==0.20.2",
+]
+
+[project.scripts]
+fbdetect = "fbdetect.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
