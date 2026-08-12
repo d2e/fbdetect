@@ -67,6 +67,22 @@ merged into the same group by Stage 6. `main` isn't a call-graph node (it's a
 host-level aggregate metric) but its `main_mem` series also landed in the winning
 group.
 
+To see this reproduced end-to-end — every stage's actual output, not just the
+diagram above — generate the run's own HTML report instead of reading logs:
+
+```bash
+docker run --rm \
+  -v "$(pwd)/data:/data:ro" \
+  -v "$(pwd)/output/full-real:/out" \
+  fbdetect:latest --mode full-real --input /data/rca_simple_data.csv --output-dir /out
+```
+
+Open `output/full-real/report.html`. It embeds all per-metric change-point PNGs,
+the Stage 6 cluster scatter + group-overlay PNGs, the Stage 7 score chart, and data
+tables for every stage — the same run whose winning group is
+`['cartservice_cpu', 'cartservice_mem', 'main_mem', 'checkoutservice_latency-50']`
+at `combined_score = 0.638` (§0 regression-check baseline in the root `CLAUDE.md`).
+
 ## 4. Fidelity vs. the FBDetect paper
 
 Full comparison in the paper: [FBDetect, SOSP '24 (PDF)](https://tangchq74.github.io/FBDetect-SOSP24.pdf) · [ACM DL](https://dl.acm.org/doi/10.1145/3694715.3695977) · [ACM TOCS journal version](https://doi.org/10.1145/3785504)
