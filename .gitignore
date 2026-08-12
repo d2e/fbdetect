@@ -15,9 +15,3 @@ env/
 
 # Output artifacts
 output/
-
-# Agent instruction files
-CLAUDE.md
-claude.md
-AGENTS.md
-GEMINI.md
